@@ -1,0 +1,10 @@
+{
+  "description": "HNexus offers innovative digital solutions for businesses, institutions, and governments in Africa, enhancing connectivity and driving growth.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
