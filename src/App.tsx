@@ -758,10 +758,10 @@ function Training() {
         </div>
         <div className="grid grid-cols-2 gap-4">
           {[
-            { stat: "200+", label: "Students Trained" },
-            { stat: "15+", label: "Partner Institutions" },
-            { stat: "92%", label: "Job Placement Rate" },
-            { stat: "5+", label: "Active Programs" },
+            { stat: "0", label: "Students Trained" },
+            { stat: "0+", label: "Partner Institutions" },
+            { stat: "0%", label: "Job Placement Rate" },
+            { stat: "0", label: "Active Programs" },
           ].map((s, i) => (
             <div
               key={i}
@@ -778,8 +778,48 @@ function Training() {
   );
 }
 
+// ─── Contact info ───────────────────────────────────────────────────────────────
+const contactInfo = {
+  facebook: "https://www.facebook.com/profile.php?id=61581044999195",
+  email: "Onyekachihenrynwodo@gmail.com",
+  phone: "09050453446",
+};
+
+// TODO: replace YOUR_FORM_ID with the ID Formspree gives you
+// (from the endpoint https://formspree.io/f/YOUR_FORM_ID)
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeaqkvyo";
+
 // ─── Contact & Footer ──────────────────────────────────────────────────────────
 function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("sending");
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="py-24 relative overflow-hidden" style={{ background: "#0F2255" }}>
       <NetworkBg opacity={0.1} />
@@ -796,45 +836,160 @@ function Contact() {
           </p>
         </div>
 
-        <div className="max-w-xl mx-auto bg-[#0A1A3C]/80 border border-[#00D4FF]/20 rounded-2xl p-8 backdrop-blur-sm">
-          <form className="flex flex-col gap-5" onSubmit={(e) => e.preventDefault()}>
-            <div>
-              <label className="block text-xs font-medium text-white/70 mb-2" style={{ fontFamily: "var(--font-display)" }}>Full Name</label>
-              <input
-                type="text"
-                placeholder="John Doe"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#00D4FF] transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-white/70 mb-2" style={{ fontFamily: "var(--font-display)" }}>Email Address</label>
-              <input
-                type="email"
-                placeholder="john@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#00D4FF] transition-colors"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-white/70 mb-2" style={{ fontFamily: "var(--font-display)" }}>Message</label>
-              <textarea
-                rows={4}
-                placeholder="Tell us about your project or inquiry..."
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#00D4FF] transition-colors resize-none"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02]"
-              style={{
-                background: "#00D4FF",
-                color: "#0A1A3C",
-                fontFamily: "var(--font-display)",
-                boxShadow: "0 0 20px rgba(0,212,255,0.3)",
-              }}
+        <div className="grid lg:grid-cols-2 gap-10 max-w-5xl mx-auto items-start">
+          {/* Direct contact details */}
+          <div className="flex flex-col gap-4">
+            <a
+              href={contactInfo.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 p-5 rounded-2xl bg-[#0A1A3C]/80 border border-[#00D4FF]/20 hover:border-[#00D4FF]/50 transition-colors group"
             >
-              Send Message
-            </button>
-          </form>
+              <div
+                className="flex items-center justify-center rounded-xl flex-shrink-0"
+                style={{
+                  width: 44,
+                  height: 44,
+                  background: "rgba(0,212,255,0.1)",
+                  border: "1px solid rgba(0,212,255,0.3)",
+                  color: "#00D4FF",
+                }}
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                  <path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-xs text-white/40 uppercase tracking-wider mb-0.5" style={{ fontFamily: "var(--font-display)" }}>Facebook</p>
+                <p className="text-sm font-medium text-white group-hover:text-[#00D4FF] transition-colors">HNexus on Facebook</p>
+              </div>
+            </a>
+
+            <a
+              href={`mailto:${contactInfo.email}`}
+              className="flex items-center gap-4 p-5 rounded-2xl bg-[#0A1A3C]/80 border border-[#00D4FF]/20 hover:border-[#00D4FF]/50 transition-colors group"
+            >
+              <div
+                className="flex items-center justify-center rounded-xl flex-shrink-0"
+                style={{
+                  width: 44,
+                  height: 44,
+                  background: "rgba(0,212,255,0.1)",
+                  border: "1px solid rgba(0,212,255,0.3)",
+                  color: "#00D4FF",
+                }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-xs text-white/40 uppercase tracking-wider mb-0.5" style={{ fontFamily: "var(--font-display)" }}>Email</p>
+                <p className="text-sm font-medium text-white group-hover:text-[#00D4FF] transition-colors break-all">{contactInfo.email}</p>
+              </div>
+            </a>
+
+            <a
+              href={`tel:${contactInfo.phone}`}
+              className="flex items-center gap-4 p-5 rounded-2xl bg-[#0A1A3C]/80 border border-[#00D4FF]/20 hover:border-[#00D4FF]/50 transition-colors group"
+            >
+              <div
+                className="flex items-center justify-center rounded-xl flex-shrink-0"
+                style={{
+                  width: 44,
+                  height: 44,
+                  background: "rgba(0,212,255,0.1)",
+                  border: "1px solid rgba(0,212,255,0.3)",
+                  color: "#00D4FF",
+                }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-xs text-white/40 uppercase tracking-wider mb-0.5" style={{ fontFamily: "var(--font-display)" }}>Phone</p>
+                <p className="text-sm font-medium text-white group-hover:text-[#00D4FF] transition-colors">{contactInfo.phone}</p>
+              </div>
+            </a>
+          </div>
+
+          {/* Contact form */}
+          <div className="bg-[#0A1A3C]/80 border border-[#00D4FF]/20 rounded-2xl p-8 backdrop-blur-sm">
+            {status === "success" ? (
+              <div className="text-center py-12">
+                <div className="text-4xl mb-4">✓</div>
+                <h3 className="text-xl font-semibold mb-2 text-white" style={{ fontFamily: "var(--font-display)" }}>
+                  Message Sent!
+                </h3>
+                <p className="text-white/55 text-sm mb-6">We'll get back to you within 24 hours.</p>
+                <button
+                  onClick={() => setStatus("idle")}
+                  className="text-xs font-semibold text-[#00D4FF] hover:underline"
+                >
+                  Send another message
+                </button>
+              </div>
+            ) : (
+              <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
+                <div>
+                  <label className="block text-xs font-medium text-white/70 mb-2" style={{ fontFamily: "var(--font-display)" }}>Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="John Doe"
+                    value={form.name}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#00D4FF] transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-white/70 mb-2" style={{ fontFamily: "var(--font-display)" }}>Email Address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="john@example.com"
+                    value={form.email}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#00D4FF] transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-white/70 mb-2" style={{ fontFamily: "var(--font-display)" }}>Message</label>
+                  <textarea
+                    name="message"
+                    required
+                    rows={4}
+                    placeholder="Tell us about your project or inquiry..."
+                    value={form.message}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#00D4FF] transition-colors resize-none"
+                  />
+                </div>
+                {status === "error" && (
+                  <p className="text-xs text-red-400">
+                    Something went wrong sending your message. Please try again or email us directly.
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="w-full py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
+                  style={{
+                    background: "#00D4FF",
+                    color: "#0A1A3C",
+                    fontFamily: "var(--font-display)",
+                    boxShadow: "0 0 20px rgba(0,212,255,0.3)",
+                  }}
+                >
+                  {status === "sending" ? "Sending..." : "Send Message"}
+                </button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -844,12 +999,42 @@ function Contact() {
 function Footer() {
   return (
     <footer className="py-12 border-t border-white/10" style={{ background: "#0A1A3C" }}>
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-white/50">
-        <Logo size="sm" />
-        <p>© {new Date().getFullYear()} HNexus Technology. All rights reserved.</p>
-        <div className="flex gap-6">
-          <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
+      <div className="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <Logo size="sm" />
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
+            <a
+              href={contactInfo.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 hover:text-[#00D4FF] transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                <path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z" />
+              </svg>
+              Facebook
+            </a>
+            <a href={`mailto:${contactInfo.email}`} className="flex items-center gap-2 hover:text-[#00D4FF] transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-4 h-4">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              {contactInfo.email}
+            </a>
+            <a href={`tel:${contactInfo.phone}`} className="flex items-center gap-2 hover:text-[#00D4FF] transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-4 h-4">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              {contactInfo.phone}
+            </a>
+          </div>
+        </div>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50 pt-6 border-t border-white/10">
+          <p>© {new Date().getFullYear()} HNexus Technology. All rights reserved.</p>
+          <div className="flex gap-6">
+            <a href="#privacy" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#terms" className="hover:text-white transition-colors">Terms of Service</a>
+          </div>
         </div>
       </div>
     </footer>
